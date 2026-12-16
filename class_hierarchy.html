@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class Inheritance Hierarchy — Claude_PC_control_RT</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica", "Arial", sans-serif; background: #ffffff; color: #cdd6f4; padding: 32px; }
+  h1 { font-size: 1.2rem; color: #89b4fa; margin-bottom: 6px; }
+  .subtitle { font-size: 0.78rem; color: #6c7086; margin-bottom: 32px; }
+
+  .forest { display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* ── tree ── */
+  .tree { flex-shrink: 0; }
+  .tree-root-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #6c7086; margin-bottom: 8px;
+  }
+
+  ul.tree-ul { list-style: none; padding-left: 0; }
+  ul.tree-ul ul { padding-left: 20px; position: relative; }
+  ul.tree-ul ul::before {
+    content: ''; position: absolute; left: 6px; top: 0; bottom: 8px;
+    border-left: 1px solid #313244;
+  }
+  ul.tree-ul li { position: relative; padding: 2px 0; }
+  ul.tree-ul ul li::before {
+    content: ''; position: absolute; left: -14px; top: 12px;
+    width: 12px; border-top: 1px solid #313244;
+  }
+
+  .node {
+    display: inline-block; padding: 4px 10px; border-radius: 5px;
+    font-size: 0.78rem; white-space: nowrap; cursor: default;
+    border: 1px solid transparent; transition: border-color 0.15s;
+  }
+  .node:hover { border-color: #89b4fa; }
+
+  /* colour coding by role */
+  .root     { background: #282835; color: #cba6f7; border-color: #7f5af0; font-weight: 700; }
+  .abstract { background: #2e2e3e; color: #89dceb; border-color: #313244; font-weight: 600; }
+  .motor    { background: #2e2e3e; color: #a6e3a1; border-color: #313244; }
+  .olc      { background: #2e2e3e; color: #94e2d5; border-color: #313244; }
+  .coord    { background: #2e2e3e; color: #f9e2af; border-color: #313244; }
+  .drive    { background: #2e2e3e; color: #fab387; border-color: #313244; }
+  .lhd-m   { background: #2e2e3e; color: #f38ba8; border-color: #313244; }
+  .lhd-a   { background: #2e2e3e; color: #eba0ac; border-color: #313244; }
+  .odk      { background: #2e2e3e; color: #89b4fa; border-color: #313244; }
+
+  .badge {
+    font-size: 0.62rem; padding: 1px 5px; border-radius: 3px;
+    background: #313244; color: #6c7086; margin-left: 5px; vertical-align: middle;
+  }
+
+  /* legend */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 32px; padding-top: 20px; border-top: 1px solid #313244;
+    font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>Class Inheritance Hierarchy</h1>
+<p class="subtitle">{Project Directory}\RT &nbsp;·&nbsp; C++ &nbsp;·&nbsp; 43 inheritance declarations &nbsp;·&nbsp; all public, no multiple inheritance</p>
+
+<div class="forest">
+
+  <!-- ════════════════════════════════════════
+       TREE 1 — clIfaceBlk
+  ════════════════════════════════════════ -->
+  <div class="tree">
+    <div class="tree-root-label">Interface / Control hierarchy</div>
+    <ul class="tree-ul">
+      <li>
+        <span class="node root" title="IFace.h">clIfaceBlk</span>
+        <ul>
+
+          <!-- clCrtMBase branch -->
+          <li>
+            <span class="node abstract" title="CrtmBASE.h">clCrtMBase</span>
+            <ul>
+              <li><span class="node motor" title="CrtMDSC.h">clCrtMDSC</span></li>
+              <li><span class="node motor" title="CrtMASBpr.h / CrtMASB_IBS.h">clCrtMASB <span class="badge">×2 HW variants</span></span></li>
+              <li><span class="node motor" title="CrtmHaus_PB.h / CrtmHaus_IBS.h">clCrtMHauser <span class="badge">×2 HW variants</span></span></li>
+              <li><span class="node motor" title="CrtMSEW.h">clCrtMSEW</span></li>
+              <li><span class="node motor" title="CrtMSiP.h">clCrtMSiP</span></li>
+              <li><span class="node motor" title="CrtMOLCS.h">clCrtMOLC_S</span></li>
+              <li><span class="node motor" title="CrtMOLCF.h">clCrtMOLC_IV2</span></li>
+              <li><span class="node motor" title="CrtMOLCT.h">clCrtMOLC_EAG</span></li>
+              <li>
+                <span class="node olc" title="CrtMOLC.h">clCrtMOLC</span>
+                <ul>
+                  <li><span class="node olc" title="CrtMOLC.h:126">clCrtMOLC_SLX</span></li>
+                  <li><span class="node olc" title="CrtMOLC.h:214">clCrtMOLC_SLY</span></li>
+                  <li><span class="node olc" title="CrtMOLC.h:307">clCrtMOLC_KSL</span></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Coordinate controllers -->
+          <li><span class="node coord" title="CrdLHD_M.h">clCoordLHDM</span></li>
+          <li><span class="node coord" title="CrdLHD_A.h">clCoordLHDA</span></li>
+          <li><span class="node coord" title="Crd_Auto.h">clAutoCoord</span></li>
+          <li><span class="node coord" title="Crd_Manu.h">clManCoord</span></li>
+
+          <!-- Drive controllers -->
+          <li><span class="node drive" title="CrtlDrvA.h">clAutoCrtlDrive</span></li>
+          <li><span class="node drive" title="CrtlDrvM.h">clManCrtlDriveX</span></li>
+          <li><span class="node drive" title="CrtlDrvM.h">clManCrtlDriveY</span></li>
+          <li><span class="node drive" title="CrtlDrvM.h">clManCrtlDriveTBridge</span></li>
+
+          <!-- LHD Manual axis -->
+          <li><span class="node lhd-m" title="CrtLHD1M.h">clCrtlLHD01M</span></li>
+          <li><span class="node lhd-m" title="CrtLHD2M.h">clCrtlLHD02M_T</span></li>
+          <li><span class="node lhd-m" title="CrtLHD2M.h">clCrtlLHD02M_C</span></li>
+          <li><span class="node lhd-m" title="CrtLHD3M.h">clCrtlLHD03M_Z</span></li>
+          <li><span class="node lhd-m" title="CrtLHD3M.h">clCrtlLHD03M_G</span></li>
+          <li><span class="node lhd-m" title="CrtLHD4M.h">clCrtlLHD04M_Z</span></li>
+          <li><span class="node lhd-m" title="CrtLHD4M.h">clCrtlLHD04M_T</span></li>
+          <li><span class="node lhd-m" title="CrtLHD4M.h">clCrtlLHD04M_C</span></li>
+          <li><span class="node lhd-m" title="CrtLHD5M.h">clCrtlLHD05M</span></li>
+          <li><span class="node lhd-m" title="CrtLHD6M.h">clCrtlLHD06M_Z</span></li>
+          <li><span class="node lhd-m" title="CrtLHD6M.h">clCrtlLHD06M_G</span></li>
+          <li><span class="node lhd-m" title="CrtLHD6M.h">clCrtlLHD06M_T</span></li>
+
+          <!-- LHD Auto axis -->
+          <li><span class="node lhd-a" title="CrtLHD1A.h">clCrtlLHD01A</span></li>
+          <li><span class="node lhd-a" title="CrtLHD2A.h">clCrtlLHD02A</span></li>
+          <li><span class="node lhd-a" title="CrtLHD3A.h">clCrtlLHD03A</span></li>
+          <li><span class="node lhd-a" title="CrtLHD4A.h">clCrtlLHD04A</span></li>
+          <li><span class="node lhd-a" title="CrtLHD5A.h">clCrtlLHD05A</span></li>
+          <li><span class="node lhd-a" title="CrtLHD6A.h">clCrtlLHD06A</span></li>
+
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       TREE 2 — CODK_CpuReadData
+  ════════════════════════════════════════ -->
+  <div class="tree">
+    <div class="tree-root-label">ODK helper layer</div>
+    <ul class="tree-ul">
+      <li>
+        <span class="node root" title="ODK_CpuReadData.h">CODK_CpuReadData</span>
+        <ul>
+          <li><span class="node odk" title="ODK_CpuReadWriteData.h">CODK_CpuReadWriteData</span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+</div><!-- /forest -->
+
+<!-- legend -->
+<div class="legend">
+  <div class="legend-item"><div class="swatch" style="background:#7f5af0"></div> Root / interface</div>
+  <div class="legend-item"><div class="swatch" style="background:#89dceb;opacity:.6"></div> Abstract base</div>
+  <div class="legend-item"><div class="swatch" style="background:#a6e3a1;opacity:.6"></div> Motor controllers</div>
+  <div class="legend-item"><div class="swatch" style="background:#94e2d5;opacity:.6"></div> OLC sub-variants</div>
+  <div class="legend-item"><div class="swatch" style="background:#f9e2af;opacity:.6"></div> Coordinate controllers</div>
+  <div class="legend-item"><div class="swatch" style="background:#fab387;opacity:.6"></div> Drive controllers</div>
+  <div class="legend-item"><div class="swatch" style="background:#f38ba8;opacity:.6"></div> LHD manual axis</div>
+  <div class="legend-item"><div class="swatch" style="background:#eba0ac;opacity:.6"></div> LHD automatic axis</div>
+  <div class="legend-item"><div class="swatch" style="background:#89b4fa;opacity:.6"></div> ODK helpers</div>
+</div>
+
+<p style="margin-top:20px;font-size:0.68rem;color:#45475a;">
+  Hover over a node to see its source file. All inheritance is <code>public</code>. No multiple inheritance.
+  Max depth: 3 levels (clIfaceBlk → clCrtMBase → clCrtMOLC → clCrtMOLC_SL*).
+</p>
+
+</body>
+</html>
