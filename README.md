@@ -1,1 +1,1 @@
-HTML files of variuos diagrams
+HTML files of various diagrams
